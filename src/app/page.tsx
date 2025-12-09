@@ -7,7 +7,8 @@ export default async function Home() {
 
   try {
     const res = await fetch(`${API_URL}/apis/nippo`, { cache: "no-store" });
-    const articles = await res.json();
+    const data = await res.json();
+    const articles = Array.isArray(data) ? data : data.articles || [];
 
     return (
       <main className="flex flex-col justify-between">
