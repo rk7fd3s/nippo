@@ -2,19 +2,17 @@ import Error from "@/app/error";
 import { Article } from "@/app/types";
 import {
   format,
-  formatDistanceToNowStrict,
   formatISO9075,
-  isBefore,
-  sub,
 } from "date-fns";
 import { notFound } from "next/navigation";
-import React from "react";
 
-const DetailArticlePage = async ({ params }: { params: { id: string } }) => {
+const DetailArticlePage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const { id } = await params;
+  console.log('API_URL :', `${API_URL}/apis/nippo/${id}`);
 
   try {
-    const res = await fetch(`${API_URL}/apis/nippo/${params.id}`, {
+    const res = await fetch(`${API_URL}/apis/nippo/${id}`, {
       next: { revalidate: 30 },
     });
 
