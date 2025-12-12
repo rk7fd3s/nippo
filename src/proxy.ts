@@ -4,10 +4,10 @@ export const config = {
   matcher: ['/:path*']
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const isLocalDevelopment = process.env.NODE_ENV === 'development';
 
-  if (isLocalDevelopment || !process.env.BASIC_ID || !process.env.BASIC_PWD || req.nextUrl.pathname.startsWith('/apis/')) {
+  if (isLocalDevelopment || !process.env.BASIC_ID || !process.env.BASIC_PWD || req.nextUrl.pathname.startsWith('/apis/') || req.nextUrl.pathname.startsWith('/api/')) {
     return NextResponse.next();
   }
 

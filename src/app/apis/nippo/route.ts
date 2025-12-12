@@ -1,15 +1,14 @@
 import { ArticleDao } from "@/app/types";
 import { dao2Article } from "@/utils/objectConverter";
 import { supabase } from "@/utils/supabaseClient";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 /**
  * 日報データ全件取得
  * @param req リクエスト
- * @param res レスポンス
  * @returns レスポンス
  */
-export async function GET(req: Request, res: Response) {
+export async function GET(req: NextRequest) {
   // supabaseから登録降順に全データ取得
   const { data, error } = await supabase
     .from("posts")
@@ -33,10 +32,9 @@ export async function GET(req: Request, res: Response) {
 /**
  * 新規登録
  * @param req リクエスト
- * @param res レスポンス
  * @returns レスポンス
  */
-export async function POST(req: Request, res: Response) {
+export async function POST(req: NextRequest) {
   const item: ArticleDao = await req.json();
 
   // id, created_atを抜いたオブジェクトを生成

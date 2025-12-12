@@ -8,7 +8,7 @@ type ArticleListProps = {
 
 const ArticleList = ({ articles }: ArticleListProps) => {
   return (
-    <div>
+    <div id="nippos">
       {articles.map((article: Article) => (
         <ArticleCard key={article.id} article={article} />
       ))}
