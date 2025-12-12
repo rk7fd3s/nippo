@@ -1,10 +1,13 @@
 import { dao2Article } from "@/utils/objectConverter";
 import { supabase } from "@/utils/supabaseClient";
 import { notFound } from "next/navigation";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function GET(req: Request, res: Response) {
-  const id = req.url.split("/nippo/")[1];
+export async function GET(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
 
   // supabaseからidにマッチしたデータ取得
   const { data, error } = await supabase

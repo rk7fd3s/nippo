@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { mockNippoData } from '../data';
 
-export async function GET(request: NextRequest) {
-  const id = request.url.split("/nippo/")[1];
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
 
   // data.tsからidが一致する日報データを取得
   const nippo = mockNippoData.find((item) => item.id.toString() === id);

@@ -5,7 +5,7 @@ export async function GET(request: NextRequest) {
   return NextResponse.json(mockNippoData);
 }
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: NextRequest) {
   const item = await req.json();
 
   // contentが"数字+error"の場合、その数字のステータスコードでエラーを返す
