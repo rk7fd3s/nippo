@@ -9,7 +9,6 @@ import { notFound } from "next/navigation";
 const DetailArticlePage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const { id } = await params;
-  console.log('API_URL :', `${API_URL}/apis/nippo/${id}`);
 
   try {
     const res = await fetch(`${API_URL}/apis/nippo/${id}`, {
@@ -18,23 +17,22 @@ const DetailArticlePage = async ({ params }: { params: Promise<{ id: string }> }
 
     if (res.ok) {
       const detailArticle: Article = await res.json();
-      const cuurent_date = new Date();
 
       return (
-        <div className="py-8 px-4 md:px-12">
-          <h2 className="text-2xl font-bold mb-4">
+        <div className="py-8 px-4 md:px-12" data-testid={`nippo-detail-${detailArticle.id}`}>
+          <h2 className="text-2xl font-bold mb-4" data-testid="nippo-nippo_date">
             {format(detailArticle.nippo_at, "yyyy年MM月dd日")}
           </h2>
 
           <div className="flex">
             <div className="w-24 flex-none">研修時間</div>
             <div className="flex flex-wrap">
-              <div className="pe-1">
+              <div className="pe-1" data-testid="nippo-nippo_time">
                 {format(detailArticle.start_time, "HH:mm")}～
                 {format(detailArticle.end_time, "HH:mm")}
               </div>
               {detailArticle.time_optional && (
-                <div className="whitespace-break-spaces">
+                <div className="whitespace-break-spaces" data-testid="nippo-time_optional">
                   ({detailArticle.time_optional})
                 </div>
               )}
@@ -42,17 +40,17 @@ const DetailArticlePage = async ({ params }: { params: Promise<{ id: string }> }
           </div>
           <div className="flex">
             <div className="w-24 flex-none">研修内容</div>
-            <div className="grow whitespace-break-spaces">
+            <div className="grow whitespace-break-spaces" data-testid="nippo-content">
               {detailArticle.content}
             </div>
           </div>
           <div className="flex">
             <div className="w-24 flex-none">今日の感想</div>
-            <div className="grow whitespace-break-spaces">
+            <div className="grow whitespace-break-spaces" data-testid="nippo-thoughts">
               {detailArticle.thoughts}
             </div>
           </div>
-          <div className="text-end">
+          <div className="text-end" data-testid="nippo-updated">
             Updated {formatISO9075(detailArticle.created_at)}
           </div>
         </div>
